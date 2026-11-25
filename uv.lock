@@ -204,6 +204,7 @@ dependencies = [
     { name = "langchain-community" },
     { name = "langchain-core" },
     { name = "langchain-google-genai" },
+    { name = "langchain-huggingface" },
     { name = "langchain-ollama" },
     { name = "pydantic" },
     { name = "pymupdf4llm" },
@@ -218,6 +219,7 @@ requires-dist = [
     { name = "langchain-community", specifier = ">=0.4.2" },
     { name = "langchain-core", specifier = ">=1.8.4" },
     { name = "langchain-google-genai", specifier = ">=4.5.2" },
+    { name = "langchain-huggingface", specifier = ">=1.3.0" },
     { name = "langchain-ollama", specifier = ">=1.1.0" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pymupdf4llm", specifier = ">=2.1" },
@@ -1256,6 +1258,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/8b/e1/50e3293479a3f217a0fa8fa85717b9ed9ca860a32e8cf57d8868156ae7a1/langchain_google_genai-4.5.2.tar.gz", hash = "sha256:e098d1d52fe6107e7230316da1cf2caed55a52344c4f5351ade6a8b08de5d190", size = 375141, upload-time = "2026-11-19T23:11:04.937Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/0b/b5/a8892d7ce65e1a74a2b7b10c4e40c6b1a41e590d4564d5d852caaaf3a3b4/langchain_google_genai-4.5.2-py3-none-any.whl", hash = "sha256:8e7ab6d8fc0799ea25d845fd717fec1a80cfcb24f95e16b9799cb58c171ec152", size = 91354, upload-time = "2026-11-19T23:11:03.789Z" },
+]
+
+[[package]]
+name = "langchain-huggingface"
+version = "1.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "huggingface-hub" },
+    { name = "langchain-core" },
+    { name = "tokenizers" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ed/14/9ace05172c24e010da5ecbdd65f564e6bf455e5dafbb5678289ff552b67c/langchain_huggingface-1.3.0.tar.gz", hash = "sha256:37acedc5e40d75045b3b9ceed4a29d62c1af306d17012b5d86c97966dd8561bb", size = 248826, upload-time = "2026-11-23T20:48:44.234Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/73/9a/4b082023122f3bcc4206071aaf7d3f1f65df627da8014f4a19952265ee0c/langchain_huggingface-1.3.0-py3-none-any.whl", hash = "sha256:2944be5f2de653944565b6696d4c1bb72b8b8c54f12fc531c0896637d941de23", size = 34627, upload-time = "2026-11-23T20:48:43.231Z" },
 ]
 
 [[package]]
