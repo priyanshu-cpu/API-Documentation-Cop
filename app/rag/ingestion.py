@@ -25,7 +25,7 @@ def ingest_document(
     if not chunks:
         raise ValueError("No readable text found in PDF")
 
-    document_id = str(uuid4)
+    document_id = str(uuid4())
 
     for chunk in chunks:
         chunk.metadata = {
