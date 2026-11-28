@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from langchain_chroma import Chroma
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from app.config import settings
 
 
 load_dotenv()
@@ -31,6 +32,4 @@ def get_text_splitter():
 
 
 def get_llm():
-    return ChatGoogleGenerativeAI(model= os.environ['LLM_MODEL'])
-
-    
+    return ChatGoogleGenerativeAI(model=settings.LLM_MODEL)
