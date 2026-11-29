@@ -3,6 +3,7 @@ from pwdlib import PasswordHash
 from fastapi.security import OAuth2PasswordBearer
 from datetime import datetime, UTC, timedelta
 from app.config import settings
+from fastapi import Depends, HTTPException
 
 
 password_hash = PasswordHash.recommended()
@@ -28,3 +29,5 @@ def create_token(data: dict):
     return jwt.encode(to_encode, settings.SECRET_KEY, settings.ALGORITHM)
 
 
+
+def get_current_user(token: str = ):

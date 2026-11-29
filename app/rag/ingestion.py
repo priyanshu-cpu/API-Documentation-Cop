@@ -9,7 +9,8 @@ from app.rag.components import get_text_splitter
 def ingest_document(
         file_path: str,
         filename: str,
-        vector_store: Chroma
+        vector_store: Chroma,
+        document_id: int
 ):
     loader = PyMuPDFLoader(file_path, mode="page")
 
@@ -25,7 +26,6 @@ def ingest_document(
     if not chunks:
         raise ValueError("No readable text found in PDF")
 
-    document_id = str(uuid4())
 
     for chunk in chunks:
         chunk.metadata = {
