@@ -5,18 +5,19 @@ from datetime import datetime
 
 class UploadResponse(BaseModel):
     message: str = "Document uploaded successfully"
-    document_id: str
+    document_id: int
     filename: str
     total_chunks: int
 
 
 class AskRequest(BaseModel):
-    document_id: str = Field(min_length=1)
+    document_id: int
     question: str = Field(min_length=1, max_length=4000)
 
 
 
 class Source(BaseModel):
+    source_id: int
     filename: str
     page: int | None = None
 
@@ -32,7 +33,7 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    password: str
+    password: str = Field(min_length=6)
 
 
 class UserResponse(UserBase):
@@ -40,3 +41,8 @@ class UserResponse(UserBase):
 
     id: int
     created_at: datetime
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
