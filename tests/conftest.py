@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 
+load_dotenv()
 
 os.environ['DB_URL'] = os.environ['TEST_DATABASE_URL']
 os.environ['SECRET_KEY'] = 'test-secret-key-for-testing-only'
@@ -8,7 +9,7 @@ os.environ['SECRET_KEY'] = 'test-secret-key-for-testing-only'
 
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, Session
+from sqlalchemy.orm import sessionmaker
 
 
 test_engine = create_engine(os.environ['DB_URL'])
@@ -35,7 +36,6 @@ def db_session(setup_database):
     TestingSessiobLocal = sessionmaker(
         bind=conn,
         autoflush=False,
-        autocommit= False,
         join_transaction_mode= "create_savepoint"
     )
 
@@ -49,7 +49,7 @@ def db_session(setup_database):
         conn.close()
 
 
-@pytest.fixture(scope=function)
+@pytest.fixture(scope="function")
 def client(db_session):
 
     def override_getdb():
@@ -59,8 +59,27 @@ def client(db_session):
 
     try:
         with TestClient(app) as test_client:
-            yield test_engine
+            yield test_client
 
     finally:
         app.dependency_overrides.pop(get_db, None)
 
+
+@pytest.fixture 
+def user_data():
+    return {
+        "username": "testUser",
+        "password": "testPassword"
+    }
+
+
+@pytest.fixture
+def registered_user(client, user_data):
+    response = client.post(
+        "/users/register",
+        json= user_data
+    )
+
+    assert response.status_code == 201
+
+    return user_data
