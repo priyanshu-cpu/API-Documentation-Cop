@@ -23,6 +23,7 @@ dependencies = [
     "pyjwt>=2.15.1",
     "pymupdf4llm>=2.1",
     "pypdf>=7.1.1",
+    "pytest>=9.2.0",
     "python-multipart>=0.0.34",
     "sentence-transformers>=6.3.0",
 ]
