@@ -35,7 +35,7 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
 
         existing_user = db.scalar(select(User).where(User.username == user.username))
         if existing_user is not None:
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Username already exists') from None
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='username already exists') from None
 
         raise
 

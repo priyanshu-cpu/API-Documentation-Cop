@@ -83,3 +83,16 @@ def registered_user(client, user_data):
     assert response.status_code == 201
 
     return user_data
+
+
+@pytest.fixture
+def auth_header(client, registered_user):
+
+    response = client.post(
+        "/users/token",
+        json=registered_user
+    )
+
+    assert response.status_code == 201
+    return response.json()['access_token']
+
