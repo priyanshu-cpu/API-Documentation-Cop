@@ -90,9 +90,12 @@ def auth_header(client, registered_user):
 
     response = client.post(
         "/users/token",
-        json=registered_user
+        data={
+            "username": registered_user["username"],
+            "password": registered_user["password"]
+        }
     )
 
-    assert response.status_code == 201
+    assert response.status_code == 200
     return response.json()['access_token']
 
